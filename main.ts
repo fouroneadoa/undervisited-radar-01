@@ -19,5 +19,9 @@ let F=readdirSync("/input").filter(f=>f.endsWith(".in")).sort()[0],D=F.slice(0,-
 for(let g of G)for(let j=0;j<g.daily_visits.length;j++)T[j]+=g.daily_visits[j];
 let R=T[0]>0?T[n-1]/T[0]:T[n-1]>0?99:1,K=[];
 if(R>=1.05){let c=R<1.3?3:R<=1.7?7:10;K=G.filter(g=>g.visits<25000).map(g=>{let a=P(g);return{id:g.id,p:a[0],y:a[1]}}).filter(a=>a.p>=(a.y?.25:.2)).sort((a,b)=>b.p-a.p||(a.id<b.id?-1:1)).slice(0,c).map(a=>a.id)}
+function V(K,G,R){let c=R<1.05?0:R<1.3?3:R<=1.7?7:10;if(K.length>c)throw new Error("picks exceed cap");let s=new Set;for(let id of K){if(s.has(id))throw new Error("dup pick");s.add(id);let g=G.find(x=>x.id===id);if(!g||g.visits>=25000)throw new Error("bad pick")}}
+V(K,G,R);
 mkdirSync("/output",{recursive:true});
 writeFileSync("/output/"+D+".out",JSON.stringify({ranked:K})+"\n");
+function W(D,K){let o=JSON.parse(readFileSync("/output/"+D+".out","utf8"));if(!o||!Array.isArray(o.ranked)||o.ranked.length!==K.length)throw new Error("bad output");for(let i=0;i<K.length;i++)if(o.ranked[i]!==K[i])throw new Error("output mismatch")}
+W(D,K);
